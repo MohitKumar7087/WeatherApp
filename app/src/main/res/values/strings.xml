@@ -1,0 +1,44 @@
+<resources>
+    <string name="app_name">WeatherApp</string>
+    <string name="title_logout">Log out</string>
+    <string name="title_dashboard">Dashboard</string>
+    <string name="title_notifications">Notifications</string>
+    <string name="no_internet_title">No internet Connection</string>
+    <string name="no_internet_message">Please turn on internet connection to continue</string>
+    <string name="ok">OK</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="confirm_password">Confirm Password</string>
+    <string name="login">Login</string>
+    <string name="sign_up">Sign up</string>
+
+    <string name="please_enter_email">Please enter your email</string>
+    <string name="enter_valid_email">Please enter a valid email</string>
+    <string name="please_enter_password">Please enter your password</string>
+    <string name="please_enter_confirmed_password">Please enter confirmed password</string>
+    <string name="press_back_again_to_exit">Please click BACK again to exit</string>
+    <string name="error_network">Network error. Please check your internet connection.</string>
+    <string name="error_unknown">Something went wrong. Please try again.</string>
+    <string name="error_bad_request">We couldn’t process your request. Please check your input.</string>
+    <string name="error_forbidden">You don’t have permission to perform this action.</string>
+
+    <string name="logout_confirmation_title">Are you sure want to logout?</string>
+    <string name="no">No</string>
+    <string name="yes">Yes</string>
+
+    <string name="please_enter_confirm_password">Please enter confirm password</string>
+    <string name="password_mismatch">Passwords do not match</string>
+    <string name="password_too_short">Password must be at least 6 characters</string>
+    <string name="title_activity_main">MainActivity</string>
+    <string name="title_home">Home</string>
+    <string name="current_weather">Current Weather</string>
+    <string name="weather_history">Weather History</string>
+    <string name="weather_app">Weather App</string>
+    <string name="login_failed">Login failed</string>
+    <string name="signup_failed">Signup failed</string>
+    <string name="sunrise">Sunrise: %1$s</string>
+    <string name="sunset">Sunset: %1$s</string>
+    <string name="location_permission_denied">Location permission denied.</string>
+    <string name="location_not_available">Location not available</string>
+
+</resources>
