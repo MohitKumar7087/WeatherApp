@@ -36,10 +36,15 @@ class CurrentWeatherViewModel @Inject constructor(
     private val _error = MutableLiveData<String>()  // Holds any error messages
     val error: LiveData<String> = _error
 
+    private var hasFetchedWeatherOnce = false
+
     /** Initializes location updates and triggers weather fetch on receiving coordinates. */
     fun initLocation(activity: Activity) {
         locationManagerHelper.init(activity) { lat, lon ->
-            _location.postValue(lat to lon)
+            if (!hasFetchedWeatherOnce) {
+                hasFetchedWeatherOnce = true
+                _location.postValue(lat to lon)
+            }
         }
     }
 
@@ -50,10 +55,15 @@ class CurrentWeatherViewModel @Inject constructor(
             val result = getWeatherUseCase(lat, lon)
             _loading.value = false
 
-            result.onSuccess {
-                // Save the full WeatherResponse locally
-                appController.saveWeatherHistoryItem(it)
-                _weatherData.postValue(it)
+            result.onSuccess { response ->
+                // Add unique timestamp before saving
+                val weatherWithTime = response.copy(timestamp = System.currentTimeMillis())
+
+                // Save to local history
+                appController.saveWeatherHistoryItem(weatherWithTime)
+
+                // Update LiveData
+                _weatherData.postValue(weatherWithTime)
             }.onFailure {
                 _error.postValue(it.localizedMessage ?: "Something went wrong.")
             }
