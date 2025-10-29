@@ -52,8 +52,9 @@ class CurrentWeatherFragment : Fragment() {
     /** Initializes observers and checks location permissions once the view is created. */
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        checkAndRequestPermissions()
         setupObservers()
+        checkAndRequestPermissions()
+
     }
 
     /** Observes LiveData from ViewModel to update the UI with location and weather data. */

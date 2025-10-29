@@ -5,7 +5,8 @@ data class WeatherResponse(
     val weather: List<Weather>, // List of weather conditions
     val main: Main,             // Main temperature and humidity details
     val sys: Sys,               // System information like country, sunrise, and sunset
-    val name: String         // City or location name
+    val name: String,         // City or location name
+    val timestamp: Long = System.currentTimeMillis()
 )
 
 /** Represents a single weather condition (e.g., Clear, Rain). */

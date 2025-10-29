@@ -56,9 +56,14 @@ class AppController  @Inject constructor(@ApplicationContext context: Context) {
      */
     fun saveWeatherHistoryItem(weather: WeatherResponse) {
         val history = getWeatherHistory().toMutableList()
-        history.add(0, weather) // newest at top
-        val json = gson.toJson(history)
-        preferences.edit { putString(Key.WEATHER_HISTORY, json) }
+
+        // Only add if this exact timestamp+city combo doesn’t exist already
+        val alreadyExists = history.any { it.name == weather.name && it.timestamp == weather.timestamp }
+        if (!alreadyExists) {
+            history.add(0, weather) // add new at top
+            val json = gson.toJson(history)
+            preferences.edit { putString(Key.WEATHER_HISTORY, json) }
+        }
     }
 
     /**
